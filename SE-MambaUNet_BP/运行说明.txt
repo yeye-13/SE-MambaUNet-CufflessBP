@@ -1,0 +1,54 @@
+========================================
+UCI数据集处理 - 运行说明
+========================================
+
+【方法1：直接运行（推荐）】
+在 SE-MambaUNet_BP 目录下，打开命令行或PowerShell，运行：
+
+    python process_uci_custom.py
+
+就这么简单！脚本会自动：
+- 从 F:\BP_ABP\dataset\UCI_raw 读取数据
+- 输出到 F:\BP_ABP\dataset
+- 启用质量控制
+
+
+【方法2：自定义参数】
+如果需要修改路径或参数：
+
+    python process_uci_custom.py --data_dir "你的输入路径" --output_dir "你的输出路径"
+
+
+【预期结果】
+处理完成后，会在 F:\BP_ABP\dataset 生成：
+- train_uci_custom.h5  (训练集，约5400样本)
+- val_uci_custom.h5    (验证集，约1350样本)
+- test_uci_custom.h5   (测试集，约1350样本)
+- processing_stats.txt (统计信息)
+
+
+【处理时间】
+约 5-15 分钟（取决于电脑性能）
+
+
+【如何验证】
+处理完成后，运行以下Python代码验证：
+
+    import h5py
+    with h5py.File('F:/BP_ABP/dataset/train_uci_custom.h5', 'r') as f:
+        print(f"训练集样本数: {f['dynamic'].shape[0]}")
+        print(f"输入形状: {f['dynamic'].shape}")
+
+
+【常见问题】
+1. 如果提示找不到 mat73 模块：
+   pip install mat73
+
+2. 如果提示找不到输入目录：
+   检查 F:\BP_ABP\dataset\UCI_raw 是否存在
+   确保包含 Part_1.mat ~ Part_4.mat
+
+3. 如果想关闭质量控制：
+   python process_uci_custom.py --no-apply_quality_control
+
+========================================
